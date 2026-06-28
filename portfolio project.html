@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[SWIKRITI PANDEY] — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================
+     Variables & Reset
+  ============================ */
+  :root {
+    --bg: #EFF1ED;
+    --ink: #1B2430;
+    --muted: #5B6470;
+    --accent: #D9A440;
+    --line: #C9CCC3;
+    --card-bg: #FFFFFF;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ============================
+     Header / Navigation
+  ============================ */
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background-color: var(--bg);
+    z-index: 10;
+  }
+
+  .nav {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .logo {
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .nav-links a {
+    border-bottom: 2px solid transparent;
+    padding-bottom: 0.2rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    border-color: var(--accent);
+  }
+
+  /* ============================
+     Hero
+  ============================ */
+  .hero {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin-bottom: 1.25rem;
+  }
+
+  .cursor {
+    color: var(--accent);
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .hero-text {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+    max-width: 540px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ============================
+     Buttons
+  ============================ */
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: transform 0.15s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  .btn:hover,
+  .btn:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  /* ============================
+     Sections (shared layout)
+  ============================ */
+  .section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .section > p {
+    color: var(--muted);
+    max-width: 560px;
+  }
+
+  /* ============================
+     Tags & Chips
+  ============================ */
+  .tag-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+  }
+
+  /* ============================
+     Skills Grid
+  ============================ */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .skill-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+
+  .skill-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-card p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* ============================
+     Projects Grid
+  ============================ */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .project-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  .project-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-card p {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+    color: var(--muted);
+  }
+
+  .project-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* ============================
+     Contact
+  ============================ */
+  .contact-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  /* ============================
+     Footer
+  ============================ */
+  .site-footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ============================
+     Responsive
+  ============================ */
+  @media (max-width: 640px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      padding: 3.5rem 1.5rem 3rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <span class="logo">[Swikriti Pandey]</span>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">Hello, world.</p>
+      <h1>I'm [SWIKRITI PANDEY]<span class="cursor">_</span></h1>
+      <p class="hero-text">
+        A 2nd-year IT student who likes turning small ideas into
+        working tools. Below are a couple of things I've built so far.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p>
+        I'm currently studying IT and learning to build practical software,
+        one small project at a time. I enjoy the moment a script finally
+        runs the way it's supposed to — and figuring out why it didn't,
+        five minutes before that.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Currently learning:</span>
+        <span class="chip">Python</span>
+        <span class="chip">SQL</span>
+        <span class="chip">Git</span>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Python</h3>
+          <p>Comfortable writing scripts with functions, loops, and file handling.</p>
+        </div>
+        <div class="skill-card">
+          <h3>HTML &amp; CSS</h3>
+          <p>Can build clean, responsive pages from scratch — like this one.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Problem Solving</h3>
+          <p>Breaking a task into small steps and debugging methodically.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+
+
+        <article class="project-card">
+          <h3>To-Do List Manager</h3>
+          <p>
+            A simple command-line to-do list that saves tasks to a JSON
+            file, so your list is still there next time you open it.
+          </p>
+          <div class="tag-row">
+            <span class="chip">Python</span>
+            <span class="chip">JSON</span>
+            <span class="chip">CLI</span>
+          </div>
+          <a href="https://github.com/swikritiiiii/to-do-list/blob/main/to%20do%20list.py" class="project-link">View on GitHub →</a>
+        </article>
+
+        <article class="project-card">
+          <h3>Personal Portfolio</h3>
+          <p>
+            A simple personal portfolio webpage made using HTML and CSS.
+          </p>
+          <div class="tag-row">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+          </div>
+          <a href="https://github.com/swikritiiiii/Portfolio/blob/main/portfolio%20project.txt" class="project-link">View on GitHub →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>I'm always happy to talk about code, internships, or feedback on what I'm building.</p>
+      <div class="contact-row">
+        <a href="swikriti326@gmail.com" class="btn btn-primary">Email Me</a>
+        <a href="https://github.com/swikritiiiii" class="btn btn-secondary">GitHub</a>
+        <a href="https://www.linkedin.com/in/swikriti-pandey-37718535a/" class="btn btn-secondary">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with HTML &amp; CSS — © 2026 [Swikriti Pandey]</p>
+  </footer>
+
+</body>
+</html>
